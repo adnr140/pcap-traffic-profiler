@@ -1,0 +1,6 @@
+Recognising the scenario of a capture from 4 metrics (log throughput, average packet size,
+UDP share, log inter-arrival CV) with a nearest-centroid rule.
+
+Leave-one-out, all captures: 30/30 correct
+Learn on serie-A, test on serie-B: 15/15 correct
+Learn on serie-B, test on serie-A: 15/15 correct

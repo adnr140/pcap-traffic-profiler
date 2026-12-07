@@ -80,6 +80,15 @@ python scripts/validate_with_tshark.py traces/*.pcapng
 if it is not in the PATH). For each capture the script compares packets, bytes, duration, TCP and UDP
 conversations and the median handshake RTT (`tcp.analysis.ack_rtt`) and writes `validation.csv`.
 
+### 4. Compare two series of captures
+
+```bash
+python scripts/compare_series.py data/serie-A data/serie-B -o docs/figures
+```
+
+Each folder must contain the `all_captures.csv` written by `aggregate.py`. The script writes
+`summary_by_scenario.csv`, three figures and `classification.txt` (see below).
+
 ## Results
 
 Per-capture results (without IP addresses) are in [`data/`](data/). Series A: 15 captures, Windows 11 laptop,
@@ -127,6 +136,44 @@ Capture conditions of series B:
 - In the video calls, almost all bytes go to a single external address on a non-standard UDP port, so they are
   labelled `UDP (other)` and the QUIC share is 0.3 %, against 81 % in series A where the call went over UDP port 443.
 
+### Comparison of the two series
+
+Figures in [`docs/figures/`](docs/figures/), table in
+[`summary_by_scenario.csv`](docs/figures/summary_by_scenario.csv) (mean and standard deviation of 3 captures).
+
+![Key metrics per scenario and series](docs/figures/fig1_metrics_by_series.png)
+
+![Each capture placed by throughput and packet size](docs/figures/fig2_signatures.png)
+
+![Transport mix per scenario and series](docs/figures/fig3_protocol_mix.png)
+
+**Can the scenario be recognised from the metrics alone?** Each capture is described by 4 numbers
+(log of throughput, average packet size, UDP share of bytes, log of inter-arrival CV), scaled to mean 0 and
+standard deviation 1, and given the scenario whose mean point is the nearest (nearest centroid).
+
+| Test | Correct |
+| --- | --- |
+| Leave-one-out on the 30 captures | 30 / 30 |
+| Learn on series A, test on series B | 15 / 15 |
+| Learn on series B, test on series A | 15 / 15 |
+
+With only 3 captures per scenario and series, this shows that the five scenarios are far apart, not that the
+rule would work on any traffic.
+
+What changes between the two series:
+
+| Metric | Series A | Series B | Explanation |
+| --- | --- | --- | --- |
+| Download throughput | 413 Mbit/s | 883 Mbit/s | Faster Wi-Fi link (Wi-Fi 6E, 2.4 Gbit/s) and access network in series B |
+| Download inter-arrival CV | 16 | 209 | At 883 Mbit/s the mean gap is 0.012 ms, so the pauses between bursts of back-to-back frames are huge compared with the mean |
+| Visio packet size | 910 bytes | 677 bytes | Different call (devices, cameras, relay); throughput is also lower, 1.6 against 2.1 Mbit/s |
+| Visio QUIC share | 81 % | 0.3 % | The relay used UDP 443 in series A and another UDP port in series B (port-based labels) |
+| Idle packet size | 423 bytes | 231 bytes | Different background services on each laptop |
+| Median handshake RTT (web, streaming) | 5 ms | 12 ms | Different access networks and servers |
+
+What stays the same: the order of throughputs (idle << web ≈ visio < streaming << download), streaming and
+visio above 97 % UDP, download 100 % TCP, and visio the only scenario with a CV close to 1 (1.8 and 1.2).
+
 ## Metrics
 
 | Field of `summary.json` | Definition |
@@ -161,6 +208,7 @@ and there is one measure per connection. scapy reads about 8,000 packets per sec
 | `tests/` | Unit tests on a synthetic capture with known answers |
 | `scripts/aggregate.py` | Table and figure comparing all captures |
 | `scripts/validate_with_tshark.py` | Comparison with Wireshark's numbers |
+| `scripts/compare_series.py` | Comparison of two series, final figures and scenario recognition |
 | `traces/`, `results/` | Local captures and outputs, **ignored by git** |
 | `scripts/capture.ps1` | Automatic captures on Windows |
 | `data/` | Published results (no raw captures, no IP addresses) |
