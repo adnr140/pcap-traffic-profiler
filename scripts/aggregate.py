@@ -20,6 +20,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
 
+LOG_SCALE = {"avg_throughput_mbps", "interarrival_mean_ms"}
 ORDER = ["repos", "web", "streaming", "download", "visio"]
 METRICS = {
     "avg_throughput_mbps": "Average throughput (Mbit/s)",
@@ -60,6 +61,9 @@ def main(results_dir):
     for ax, (col, label) in zip(axes.flat, METRICS.items()):
         g = df.groupby("scenario")[col].agg(["mean", "std"]).reindex(scenarios)
         ax.bar(g.index, g["mean"], yerr=g["std"].fillna(0), capsize=4)
+        if col in LOG_SCALE:                    # values span several orders of magnitude
+            ax.set_yscale("log")
+            label += " - log scale"
         ax.set_title(label)
         ax.grid(axis="y", alpha=0.3)
     fig.suptitle(f"Traffic characteristics per scenario ({len(df)} captures, mean +/- std)")
