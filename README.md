@@ -44,6 +44,3 @@ Output in `results/my_capture/`: `summary.json`, CSV files (protocols, flows, RT
 Packet captures contain personal traffic. They are never committed: `.gitignore` excludes
 `*.pcap`, `*.pcapng`, `traces/` and `results/`. Captures are shared in a private folder instead.
 
-## Team
-
-Group 4, ESILV, December 2026.
