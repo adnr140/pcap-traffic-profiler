@@ -27,6 +27,17 @@ python -m pytest              # expected: 5 passed
 
 ## Usage
 
+### 0. Make the captures (Windows)
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\capture.ps1 -Initials AR
+```
+
+The script records the 15 captures of the protocol (5 scenarios x 3 repetitions, 60 s each) with
+tshark on the Wi-Fi interface. Before each capture it closes background apps that would add noise,
+then it starts the activity itself (web pages, YouTube video, Ubuntu ISO download) and saves
+`<scenario>_<n>_<initials>.pcapng` in `C:\captures`. Existing captures are skipped, so it can be resumed.
+
 ### 1. Analyse one capture
 
 ```bash
