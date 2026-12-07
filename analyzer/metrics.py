@@ -52,9 +52,14 @@ def protocol_table(df):
     return table.sort_values("bytes", ascending=False).reset_index().round(2)
 
 
+def endpoint(ip, port):
+    """Write an endpoint as ip:port, with IPv6 addresses in brackets ([2001:db8::1]:443)."""
+    return f"[{ip}]:{port}" if ":" in str(ip) else f"{ip}:{port}"
+
+
 def flow_key(row):
     """Same key for both directions: the two endpoints are sorted."""
-    a, b = sorted([f"{row.src}:{row.sport}", f"{row.dst}:{row.dport}"])
+    a, b = sorted([endpoint(row.src, row.sport), endpoint(row.dst, row.dport)])
     return row.transport, a, b
 
 
@@ -87,7 +92,7 @@ def handshake_rtts(df):
     pending = {}                                  # (client, server, seq) -> time of SYN
     rows = []
     for p in tcp.itertuples():
-        client, server = f"{p.src}:{p.sport}", f"{p.dst}:{p.dport}"
+        client, server = endpoint(p.src, p.sport), endpoint(p.dst, p.dport)
         flags = p.flags or ""
         if "S" in flags and "A" not in flags:     # SYN from the client
             pending[(client, server, p.seq)] = p.time

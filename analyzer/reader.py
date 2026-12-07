@@ -57,4 +57,7 @@ def read_capture(path):
     with PcapReader(str(path)) as packets:              # works for .pcap and .pcapng
         rows = [packet_to_row(pkt) for pkt in packets]
     df = pd.DataFrame(rows, columns=COLUMNS)
+    # Ports and TCP numbers are integers; "Int64" keeps them as integers even when some rows are empty.
+    for col in ("sport", "dport", "seq", "ack"):
+        df[col] = df[col].astype("Int64")
     return df.sort_values("time", kind="stable").reset_index(drop=True)

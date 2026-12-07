@@ -33,6 +33,9 @@ def tshark_fields(tshark, capture, fields, display_filter=None):
 
 def wireshark_numbers(tshark, capture):
     frames = tshark_fields(tshark, capture, ["frame.time_epoch", "frame.len", "tcp.stream", "udp.stream"])
+    # Wireshark 5 also lists pcapng "custom blocks" (e.g. process names written by Npcap) as frames.
+    # They are not packets and have no timestamp, so they are left out, as in Capture File Properties.
+    frames = [r for r in frames if r[0]]
     times = [float(r[0]) for r in frames]
     rtts = [float(r[0]) * 1000 for r in tshark_fields(
         tshark, capture, ["tcp.analysis.ack_rtt"], "tcp.flags.syn==1 && tcp.flags.ack==1") if r[0]]
