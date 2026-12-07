@@ -1,0 +1,24 @@
+# Captures: never on GitHub (they contain our personal traffic)
+*.pcap
+*.pcapng
+*.cap
+traces/*
+!traces/.gitkeep
+
+# Per-capture analysis output (kept in the shared folder)
+results/*
+!results/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
