@@ -40,6 +40,17 @@ Ces réglages évitent que d'autres applis ajoutent du trafic dans les captures.
 - Dans Chrome : *Paramètres → Système*, décocher
   « Continuer à exécuter les applications en arrière-plan après la fermeture de Google Chrome ».
 - Vider le dossier `C:\captures` s'il existe déjà (le script saute les captures déjà présentes).
+- Couper le **RSC** (Receive Segment Coalescing) de la carte Wi-Fi. Sur certaines cartes (par exemple Intel
+  Wi-Fi 6E AX211), Windows regroupe les paquets TCP reçus en blocs allant jusqu'à 64 Ko avant que Wireshark
+  les voie : le nombre de paquets, leur taille et les temps inter-arrivées deviennent faux (le débit reste juste).
+  Dans un PowerShell **administrateur** (clic droit sur PowerShell → *Exécuter en tant qu'administrateur*) :
+  ```powershell
+  Get-NetAdapterRsc -Name "Wi-Fi"
+  Disable-NetAdapterRsc -Name "Wi-Fi"
+  Get-NetAdapterRsc -Name "Wi-Fi"
+  ```
+  Après la deuxième vérification, `IPv4Enabled` et `IPv6Enabled` doivent valoir `False`.
+  Une fois les captures finies, remettre le réglage d'origine : `Enable-NetAdapterRsc -Name "Wi-Fi"`.
 
 Le script ferme lui-même avant chaque capture les applis qui parasitent la mesure
 (Chrome, WhatsApp, Discord, Steam, OneDrive, iCloud, NVIDIA Overlay...). Enregistrez votre travail avant.
@@ -132,4 +143,5 @@ Envoyer `C:\captures\resultats_ER.zip` dans le dossier partagé du groupe.
 | Interface « Wi-Fi » introuvable | Le script affiche la liste des interfaces : tapez le numéro de celle du Wi-Fi |
 | Une capture `repos` contient beaucoup de QUIC | Chrome ou WhatsApp tournait encore : vérifier le Gestionnaire des tâches et refaire la capture |
 | Les captures `visio` sont presque vides (environ 0,02 Mbit/s) | L'appel ne passait pas, ou l'onglet Jitsi était caché : refaire en suivant la section visio |
+| Des paquets de plus de 1600 octets dans `sizes.csv` (surtout en `download`) | Le RSC était actif : le couper (section 2) et refaire les captures concernées |
 | `Compress-Archive` : chemin du Bureau introuvable | Le Bureau est dans OneDrive : écrire le zip dans `C:\captures` comme ci-dessus |
