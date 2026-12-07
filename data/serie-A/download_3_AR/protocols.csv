@@ -1,0 +1,9 @@
+protocol,packets,bytes,pct_packets,pct_bytes
+HTTPS,1955550,2806744995,99.99,100.0
+SSDP,266,135808,0.01,0.0
+mDNS,4,1031,0.0,0.0
+DNS,4,572,0.0,0.0
+ARP,9,378,0.0,0.0
+TCP (other),4,310,0.0,0.0
+DHCPv6,1,188,0.0,0.0
+ICMP,2,164,0.0,0.0

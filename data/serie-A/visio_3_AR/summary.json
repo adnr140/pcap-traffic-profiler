@@ -1,0 +1,22 @@
+{
+  "capture": "visio_3_AR.pcapng",
+  "packets": 17349,
+  "bytes": 15621627,
+  "duration_s": 59.898769,
+  "avg_throughput_bps": 2086403.7,
+  "peak_throughput_bps_1s": 2697840.0,
+  "avg_packet_size": 900.43,
+  "median_packet_size": 1139.0,
+  "interarrival_mean_ms": 3.4528,
+  "interarrival_median_ms": 0.0799,
+  "interarrival_cv": 1.769,
+  "arrival_rate_pps": 289.62,
+  "tcp_flows": 9,
+  "udp_flows": 39,
+  "handshakes_measured": 1,
+  "handshake_rtt_median_ms": 4.397,
+  "handshake_rtt_mean_ms": 4.397,
+  "tcp_pct_bytes": 0.42,
+  "udp_pct_bytes": 99.52,
+  "quic_pct_bytes": 81.05
+}

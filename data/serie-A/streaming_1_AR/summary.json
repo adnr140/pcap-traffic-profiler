@@ -1,0 +1,22 @@
+{
+  "capture": "streaming_1_AR.pcapng",
+  "packets": 52243,
+  "bytes": 55950218,
+  "duration_s": 58.774646,
+  "avg_throughput_bps": 7615558.3,
+  "peak_throughput_bps_1s": 39822096.0,
+  "avg_packet_size": 1070.96,
+  "median_packet_size": 1292.0,
+  "interarrival_mean_ms": 1.125,
+  "interarrival_median_ms": 0.0007,
+  "interarrival_cv": 34.523,
+  "arrival_rate_pps": 888.85,
+  "tcp_flows": 80,
+  "udp_flows": 163,
+  "handshakes_measured": 79,
+  "handshake_rtt_median_ms": 4.493,
+  "handshake_rtt_mean_ms": 9.6,
+  "tcp_pct_bytes": 1.6,
+  "udp_pct_bytes": 98.4,
+  "quic_pct_bytes": 98.1
+}

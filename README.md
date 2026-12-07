@@ -29,14 +29,16 @@ python -m pytest              # expected: 5 passed
 
 ### 0. Make the captures (Windows)
 
+Step-by-step guide (in French), with every PowerShell command: **[docs/GUIDE_CAPTURES.md](docs/GUIDE_CAPTURES.md)**.
+
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts\capture.ps1 -Initials AR
 ```
 
-The script records the 15 captures of the protocol (5 scenarios x 3 repetitions, 60 s each) with
-tshark on the Wi-Fi interface. Before each capture it closes background apps that would add noise,
-then it starts the activity itself (web pages, YouTube video, Ubuntu ISO download) and saves
-`<scenario>_<n>_<initials>.pcapng` in `C:\captures`. Existing captures are skipped, so it can be resumed.
+The script records the 15 captures of the protocol (5 scenarios x 3 repetitions, 60 s each) with tshark on
+the Wi-Fi interface, keeping only the first 128 bytes of each packet (headers). Before each capture it closes
+background apps that would add noise, starts the activity itself (web pages, YouTube video, Ubuntu ISO
+download) and saves `<scenario>_<n>_<initials>.pcapng` in `C:\captures`. Existing captures are skipped.
 
 ### 1. Analyse one capture
 
@@ -78,6 +80,25 @@ python scripts/validate_with_tshark.py traces/*.pcapng
 if it is not in the PATH). For each capture the script compares packets, bytes, duration, TCP and UDP
 conversations and the median handshake RTT (`tcp.analysis.ack_rtt`) and writes `validation.csv`.
 
+## Results
+
+Per-capture results (without IP addresses) are in [`data/`](data/). Series A: 15 captures, Windows 11 laptop,
+home Wi-Fi (802.11ac), 7 December 2026.
+
+| Scenario | Throughput (Mbit/s) | Avg packet size (bytes) | UDP share of bytes | Inter-arrival CV |
+| --- | --- | --- | --- | --- |
+| repos (idle) | 0.007 | 423 | 56 % | 2.9 |
+| web | 2.29 | 1018 | 56 % | 19.7 |
+| streaming | 8.71 | 1087 | 98 % | 31.6 |
+| download | 413 | 1441 | 0 % | 16.2 |
+| visio | 2.08 | 910 | 99.5 % | 1.8 |
+
+Mean of 3 repetitions. Validation: 90/90 values identical to Wireshark
+([`validation_wireshark.csv`](data/serie-A/validation_wireshark.csv)).
+
+Capture conditions to keep in mind: the streaming video started with an ad; the video call used Jitsi Meet
+(PC on Wi-Fi + phone); `flows.csv` and `rtt.csv` are not published because they contain IP addresses.
+
 ## Metrics
 
 | Field of `summary.json` | Definition |
@@ -97,9 +118,9 @@ conversations and the median handshake RTT (`tcp.analysis.ack_rtt`) and writes `
 Protocols are recognised by well-known ports only (TCP 443 = HTTPS, UDP 443 = QUIC, 53 = DNS,
 3478-3481 = STUN/TURN...). Payloads are never inspected.
 
-**Limits.** The handshake RTT is the full round trip only when the capture is taken on the client,
-and there is one measure per connection. Port-based labels can be wrong for applications using
-non-standard ports. scapy reads about 8,000 packets per second, so very large captures are slow.
+**Limits.** Port-based labels can be wrong: the Jitsi video call uses STUN/TURN on UDP port 443 and is
+therefore counted as QUIC (Wireshark decodes it as STUN). The handshake RTT is the full round trip only when the capture is taken on the client,
+and there is one measure per connection. scapy reads about 8,000 packets per second, so very large captures are slow.
 
 ## Code layout
 
@@ -113,6 +134,9 @@ non-standard ports. scapy reads about 8,000 packets per second, so very large ca
 | `scripts/aggregate.py` | Table and figure comparing all captures |
 | `scripts/validate_with_tshark.py` | Comparison with Wireshark's numbers |
 | `traces/`, `results/` | Local captures and outputs, **ignored by git** |
+| `scripts/capture.ps1` | Automatic captures on Windows |
+| `data/` | Published results (no raw captures, no IP addresses) |
+| `docs/GUIDE_CAPTURES.md` | Step-by-step guide to reproduce the captures |
 | `docs/figures/` | Final figures used in the report and slides |
 
 ## Privacy
