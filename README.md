@@ -99,6 +99,34 @@ Mean of 3 repetitions. Validation: 90/90 values identical to Wireshark
 Capture conditions to keep in mind: the streaming video started with an ad; the video call used Jitsi Meet
 (PC on Wi-Fi + phone); `flows.csv` and `rtt.csv` are not published because they contain IP addresses.
 
+Series B: 15 captures with the same script on a second Windows 11 laptop (Intel Wi-Fi 6E AX211) and another
+home Wi-Fi network (802.11ax, 6 GHz band, link at 2.4 Gbit/s), 7 December 2026.
+
+| Scenario | Throughput (Mbit/s) | Avg packet size (bytes) | UDP share of bytes | Inter-arrival CV |
+| --- | --- | --- | --- | --- |
+| repos (idle) | 0.007 | 231 | 49 % | 2.3 |
+| web | 1.94 | 1045 | 45 % | 16.7 |
+| streaming | 10.2 | 1121 | 98 % | 29.7 |
+| download | 883 | 1341 | 0 % | 209 |
+| visio | 1.56 | 677 | 99.3 % | 1.2 |
+
+Mean of 3 repetitions. Validation: 90/90 values identical to Wireshark
+([`validation_wireshark.csv`](data/serie-B/validation_wireshark.csv)).
+
+Capture conditions of series B:
+
+- Receive Segment Coalescing (RSC) was turned off on the Wi-Fi card (`Disable-NetAdapterRsc -Name "Wi-Fi"`,
+  administrator PowerShell) for repos, web, streaming and download. With RSC on, Windows merges received TCP
+  segments into frames of up to 64 KB before Npcap sees them: byte counts stay right, but packet counts, packet
+  sizes and inter-arrival times are wrong (22 % of frames above 1600 bytes in a download). A first set of these
+  12 captures, taken with RSC on, was discarded for this reason.
+- The 3 visio captures were taken with RSC on. RSC only merges TCP segments and these captures are 99 % UDP
+  (0.07 % of frames above 1600 bytes).
+- Large Send Offload was left on: frames sent by the laptop over TCP can still exceed 1514 bytes (about 1 % of
+  frames in web captures, 0 to 2 frames per idle capture, under 0.1 % in streaming, download and visio).
+- In the video calls, almost all bytes go to a single external address on a non-standard UDP port, so they are
+  labelled `UDP (other)` and the QUIC share is 0.3 %, against 81 % in series A where the call went over UDP port 443.
+
 ## Metrics
 
 | Field of `summary.json` | Definition |

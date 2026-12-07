@@ -1,0 +1,7 @@
+protocol,packets,bytes,pct_packets,pct_bytes
+QUIC,29,17179,25.66,67.88
+HTTPS,52,3706,46.02,14.64
+mDNS,13,3395,11.5,13.41
+ARP,9,438,7.96,1.73
+Other,8,380,7.08,1.5
+DNS,2,211,1.77,0.83

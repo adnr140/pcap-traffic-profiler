@@ -1,0 +1,22 @@
+{
+  "capture": "repos_3_ER.pcapng",
+  "packets": 113,
+  "bytes": 25309,
+  "duration_s": 57.83521,
+  "avg_throughput_bps": 3500.8,
+  "peak_throughput_bps_1s": 88792.0,
+  "avg_packet_size": 223.97,
+  "median_packet_size": 82.0,
+  "interarrival_mean_ms": 516.3858,
+  "interarrival_median_ms": 34.161,
+  "interarrival_cv": 2.165,
+  "arrival_rate_pps": 1.94,
+  "tcp_flows": 7,
+  "udp_flows": 6,
+  "handshakes_measured": 0,
+  "handshake_rtt_median_ms": null,
+  "handshake_rtt_mean_ms": null,
+  "tcp_pct_bytes": 14.64,
+  "udp_pct_bytes": 82.12,
+  "quic_pct_bytes": 67.88
+}

@@ -1,0 +1,9 @@
+protocol,packets,bytes,pct_packets,pct_bytes
+HTTPS,4824732,6523049722,100.0,100.0
+QUIC,44,24592,0.0,0.0
+TCP (other),68,17097,0.0,0.0
+DNS,36,4579,0.0,0.0
+mDNS,4,1120,0.0,0.0
+SSDP,4,864,0.0,0.0
+Other,8,380,0.0,0.0
+ARP,7,344,0.0,0.0
