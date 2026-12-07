@@ -10,6 +10,8 @@ Ce que fait le script, pour chaque capture :
   3. pendant ce temps, lance l'activite du scenario (sites web, video, telechargement) ;
   4. enregistre le fichier sous <scenario>_<n>_<initiales>.pcapng dans le dossier de sortie.
 Une capture deja presente est sautee : on peut relancer le script apres une interruption.
+  Seuls les 128 premiers octets de chaque paquet sont gardes (en-tetes uniquement) : les fichiers
+  restent petits et ne contiennent pas le contenu du trafic. La taille reelle est conservee.
 #>
 param(
     [string]$Initials = "AR",
@@ -129,7 +131,7 @@ foreach ($scenario in $Scenarios) {
         Read-Host "  Appuie sur Entree pour demarrer la capture" | Out-Null
 
         $capture = Start-Process -FilePath $tshark -NoNewWindow -PassThru `
-            -ArgumentList "-i", $ifaceNumber, "-a", "duration:$Duration", "-q", "-w", "`"$file`""
+            -ArgumentList "-i", $ifaceNumber, "-s", "128", "-a", "duration:$Duration", "-q", "-w", "`"$file`""
         Start-Sleep -Seconds 1
         $job = Start-Activity $scenario
 
