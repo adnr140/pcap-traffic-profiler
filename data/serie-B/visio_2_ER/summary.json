@@ -1,0 +1,22 @@
+{
+  "capture": "visio_2_ER.pcapng",
+  "packets": 15447,
+  "bytes": 9627151,
+  "duration_s": 59.779552,
+  "avg_throughput_bps": 1288353.7,
+  "peak_throughput_bps_1s": 1952680.0,
+  "avg_packet_size": 623.24,
+  "median_packet_size": 279.0,
+  "interarrival_mean_ms": 3.8702,
+  "interarrival_median_ms": 2.0709,
+  "interarrival_cv": 1.171,
+  "arrival_rate_pps": 258.38,
+  "tcp_flows": 19,
+  "udp_flows": 9,
+  "handshakes_measured": 1,
+  "handshake_rtt_median_ms": 122.653,
+  "handshake_rtt_mean_ms": 122.653,
+  "tcp_pct_bytes": 0.91,
+  "udp_pct_bytes": 99.08,
+  "quic_pct_bytes": 0.24
+}

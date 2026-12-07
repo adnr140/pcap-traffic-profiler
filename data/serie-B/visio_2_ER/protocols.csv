@@ -1,0 +1,9 @@
+protocol,packets,bytes,pct_packets,pct_bytes
+UDP (other),15021,9514657,97.24,98.83
+HTTPS,260,77887,1.68,0.81
+QUIC,66,22776,0.43,0.24
+TCP (other),74,9625,0.48,0.1
+DNS,6,740,0.04,0.01
+SSDP,3,648,0.02,0.01
+ARP,9,438,0.06,0.0
+Other,8,380,0.05,0.0
