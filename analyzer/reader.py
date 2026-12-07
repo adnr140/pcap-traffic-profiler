@@ -20,36 +20,35 @@ COLUMNS = ["time", "length", "network", "src", "dst", "transport",
 
 
 def packet_to_row(pkt):
-    """Extract the useful header fields of one packet as a dict."""
-    row = dict.fromkeys(COLUMNS)
-    row["time"] = float(pkt.time)                       # capture timestamp (s)
-    row["length"] = pkt.wirelen or len(pkt)             # frame size on the wire (bytes), as in Wireshark
+    """Extract the useful header fields of one packet, in the order of COLUMNS."""
+    time = float(pkt.time)                              # capture timestamp (s)
+    length = pkt.wirelen or len(pkt)                    # frame size on the wire (bytes), as in Wireshark
+    network = src = dst = transport = sport = dport = flags = seq = ack = None
 
     if IP in pkt:
         ip = pkt[IP]
-        row.update(network="IPv4", src=ip.src, dst=ip.dst)
+        network, src, dst = "IPv4", ip.src, ip.dst
     elif IPv6 in pkt:
         ip = pkt[IPv6]
-        row.update(network="IPv6", src=ip.src, dst=ip.dst)
+        network, src, dst = "IPv6", ip.src, ip.dst
     elif ARP in pkt:
-        row.update(network="ARP", transport="ARP")
-        return row
+        network = transport = "ARP"
     else:
-        row["network"] = "Other"
-        return row
+        network = "Other"
 
-    if TCP in pkt:
-        tcp = pkt[TCP]
-        row.update(transport="TCP", sport=tcp.sport, dport=tcp.dport,
-                   flags=str(tcp.flags), seq=tcp.seq, ack=tcp.ack)
-    elif UDP in pkt:
-        udp = pkt[UDP]
-        row.update(transport="UDP", sport=udp.sport, dport=udp.dport)
-    elif ICMP in pkt or (row["network"] == "IPv6" and ip.nh == 58):
-        row["transport"] = "ICMP"
-    else:
-        row["transport"] = "Other"
-    return row
+    if network in ("IPv4", "IPv6"):
+        if TCP in pkt:
+            tcp = pkt[TCP]
+            transport, sport, dport = "TCP", tcp.sport, tcp.dport
+            flags, seq, ack = str(tcp.flags), tcp.seq, tcp.ack
+        elif UDP in pkt:
+            udp = pkt[UDP]
+            transport, sport, dport = "UDP", udp.sport, udp.dport
+        elif ICMP in pkt or (network == "IPv6" and ip.nh == 58):
+            transport = "ICMP"
+        else:
+            transport = "Other"
+    return (time, length, network, src, dst, transport, sport, dport, flags, seq, ack)
 
 
 def read_capture(path):
