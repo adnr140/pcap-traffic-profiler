@@ -119,13 +119,13 @@ foreach ($scenario in $Scenarios) {
         if (Test-Path $file) { Write-Host "Deja fait : $file" -ForegroundColor DarkGray; continue }
 
         $keep = @()
-        if ($scenario -eq "visio") { $keep = "Discord", "ms-teams", "Teams" }
+        if ($scenario -eq "visio") { $keep = "Discord", "ms-teams", "Teams", "chrome", "msedge" }   # the call may run in a browser
         Stop-NoisyApps $keep
 
         Write-Host "=== $scenario $n/$Repetitions ===" -ForegroundColor Green
         switch ($scenario) {
             "repos"  { Write-Host "  Ne touche a rien pendant $Duration s." }
-            "visio"  { Write-Host "  Lance l'appel Discord/Teams camera allumee AVANT d'appuyer sur Entree, et garde-le pendant $Duration s." }
+            "visio"  { Write-Host "  Lance l'appel (Discord, Teams ou meet.jit.si) camera allumee AVANT d'appuyer sur Entree, et garde-le pendant $Duration s." }
             default  { Write-Host "  Le script lance l'activite tout seul." }
         }
         Read-Host "  Appuie sur Entree pour demarrer la capture" | Out-Null
